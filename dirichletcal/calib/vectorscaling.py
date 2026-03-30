@@ -1,4 +1,4 @@
-from sklearn.base import BaseEstimator, RegressorMixin
+from sklearn.base import BaseEstimator, ClassifierMixin
 
 import numpy as np
 from .multinomial import MultinomialRegression
@@ -6,7 +6,7 @@ from ..utils import clip_for_log
 from sklearn.metrics import log_loss
 
 
-class VectorScaling(BaseEstimator, RegressorMixin):
+class VectorScaling(ClassifierMixin, BaseEstimator):
     def __init__(self, reg_lambda_list=[0.0], reg_mu_list=[None],
                  logit_input=False, logit_constant=None,
                  weights_init=None, initializer='identity',
@@ -77,6 +77,7 @@ class VectorScaling(BaseEstimator, RegressorMixin):
         self.calibrator_ = final_cal
         self.reg_lambda = final_reg_lambda
         self.reg_mu = final_reg_mu
+        self.classes_ = self.calibrator_.classes
         self.weights_ = self.calibrator_.weights_
 
         return self

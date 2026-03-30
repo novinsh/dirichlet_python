@@ -1,4 +1,4 @@
-from sklearn.base import BaseEstimator, RegressorMixin
+from sklearn.base import BaseEstimator, ClassifierMixin
 
 import numpy as np
 from .multinomial import MultinomialRegression
@@ -6,7 +6,7 @@ from ..utils import clip_for_log
 from sklearn.metrics import log_loss
 
 
-class FullDirichletCalibrator(BaseEstimator, RegressorMixin):
+class FullDirichletCalibrator(ClassifierMixin, BaseEstimator):
     def __init__(self, reg_lambda=0.0, reg_mu=None, weights_init=None,
                  initializer='identity', reg_norm=False, ref_row=True,
                  optimizer='auto'):
@@ -50,6 +50,7 @@ class FullDirichletCalibrator(BaseEstimator, RegressorMixin):
             reg_norm=self.reg_norm, ref_row=self.ref_row,
             optimizer=self.optimizer)
         self.calibrator_.fit(_X, y, *args, **kwargs)
+        self.classes_ = self.calibrator_.classes
         self.final_loss = log_loss(y_val, self.calibrator_.predict_proba(_X_val))
 
         return self
